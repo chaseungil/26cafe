@@ -1,11 +1,24 @@
-import "./App.css";
-import Menu from "./com/Menu";
+// import Menu from "./com/Menu";
 import { useState } from "react";
 import data from "./data";
-import products from "./data";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { faCookieBite } from "@fortawesome/free-solid-svg-icons";
+import { faJava } from "@fortawesome/free-brands-svg-icons";
+
+// import React, { useRef, useState } from "react";
+// Import Swiper React components
+import { Swiper, SwiperSlide } from "swiper/react";
+
+// Import Swiper styles
+import "swiper/css";
+import "swiper/css/pagination";
+
+// import required modules
+import { Pagination } from "swiper/modules";
+
+import "./App.css";
 
 function App() {
-  // console.log(data);
   const [list, setList] = useState("전체");
   const [search, setSearch] = useState("");
   let items = [];
@@ -45,6 +58,7 @@ function App() {
           setList("커피");
         }}
       >
+        <FontAwesomeIcon icon={faJava} />
         커피
       </button>
       <button
@@ -52,12 +66,35 @@ function App() {
           setList("디저트");
         }}
       >
+        <FontAwesomeIcon icon={faCookieBite} />
         디저트
       </button>
 
-      {result.map((item) => {
+      {/* {result.map((item) => {
         return <Menu item={item} />;
-      })}
+      })} */}
+      <div className="board">
+        <Swiper
+          slidesPerView={2.5}
+          spaceBetween={20}
+          pagination={{
+            clickable: true,
+          }}
+          modules={[Pagination]}
+          className="mySwiper"
+        >
+          {result.map((item, i) => {
+            return (
+              <SwiperSlide key={i}>
+                <img src={item.img} />
+                <p>
+                  {item.name} {item.price}원
+                </p>
+              </SwiperSlide>
+            );
+          })}
+        </Swiper>
+      </div>
     </div>
   );
 }
