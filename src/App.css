@@ -7,58 +7,97 @@
 ul {
   list-style: none;
 }
-.wrap {
+a {
+  color: inherit;
+  display: inline-block;
+  text-decoration: none;
+}
+body {
   background-color: antiquewhite;
-  width: 80%;
-  margin: 0px auto;
 }
-input {
-  width: 135px;
-  margin: 10px 0px;
+.wrap {
+  width: 100%;
+  margin: 30px auto;
+  h2 {
+    font-size: 2rem;
+    font-weight: 800;
+  }
+  input {
+    width: 200px;
+    height: 30px;
+    border-radius: 10px;
+    text-align: center;
+  }
 }
-button {
-  margin: 0px 5px;
-  padding: 5px;
+a {
+  margin: 10px;
+  padding: 10px 20px;
   border: none;
   background-color: brown;
   border-radius: 5px;
   color: #fff;
   cursor: pointer;
+  transition: 0.5s;
   &:hover {
-    color: #000;
+    color: brown;
+    background-color: #fff;
+  }
+}
+.searchBox {
+  padding: 0px;
+  background-color: transparent;
+}
+.board {
+  width: 100%;
+  margin: 50px auto;
+  .menu {
+    width: 80%;
+    margin: 0px auto;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+    > div {
+      width: calc((100% - 90px) / 4);
+    }
+    .menu_img {
+      width: 100%;
+      aspect-ratio: 1/1;
+      overflow: hidden;
+      border-radius: 10px;
+      margin-bottom: 10px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+      img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        &:hover {
+          transform: scale(1.2);
+        }
+      }
+    }
   }
 }
 
-.board {
-  width: 100%;
-  margin-top: 20px;
-}
+/* 스와이퍼 */
 .swiper {
   width: 100%;
-  padding-bottom: 35px;
+  max-height: 300px;
+  object-fit: contain;
 }
 .swiper-slide {
   text-align: center;
-  font-size: 0.8rem;
+  font-size: 18px;
+  /* Center slide text vertically */
+  display: flex;
+  justify-content: center;
+  align-items: center;
   img {
-    display: block;
     width: 100%;
-    aspect-ratio: 1/1;
-    object-fit: cover;
-    border-radius: 20px;
-  }
-  p {
-    padding: 10px 0;
   }
 }
-
-/* .menu {
-  width: 90%;
-  margin: 20px auto;
-  p {
-    margin-top: 10px;
-  }
-  img {
-    width: 100%;
-  }
-} */
+.swiper-slide img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
